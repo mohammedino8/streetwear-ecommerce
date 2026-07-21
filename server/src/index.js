@@ -209,6 +209,10 @@ app.use((error, req, res, next) => {
   res.status(error.name === "ZodError" ? 400 : 500).json({ message });
 });
 
-app.listen(port, () => {
-  console.log(`API Fashion Abdel sur http://localhost:${port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`API Fashion Abdel sur http://localhost:${port}`);
+  });
+}
+
+export default app;
