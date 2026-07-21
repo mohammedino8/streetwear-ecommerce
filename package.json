@@ -1,0 +1,26 @@
+{
+  "name": "e-commerce-streetwear-webapp",
+  "version": "1.0.0",
+  "description": "Full-stack mobile-first streetwear ecommerce app.",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "render:build": "npm install --prefix client && npm install --prefix server && npm run build --prefix client && npm run prisma:generate --prefix server",
+    "db:migrate": "npm run prisma:generate --prefix server && npm run db:init --prefix server",
+    "db:seed": "npm run prisma:seed --prefix server"
+  },
+  "keywords": [
+    "ecommerce",
+    "streetwear",
+    "react",
+    "express",
+    "prisma"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}

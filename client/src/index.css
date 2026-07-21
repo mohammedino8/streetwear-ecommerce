@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #fafaf9;
+}
+
+.app-shell {
+  background: #fafaf9;
+  color: #0a0a0a;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.app-shell.dark {
+  background: #0a0a0a;
+  color: #f5f5f4;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip {
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chip-active {
+  border-color: #171717;
+  background: #171717;
+  color: #ffffff;
+}
+
+.badge {
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.brand-ticker {
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 22s linear infinite;
+}
+
+.ticker-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 22px;
+  font-size: 13px;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.ticker-brand::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 22px;
+  border-radius: 999px;
+  background: #a3e635;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.stock-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stock-in {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.stock-out {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.choice {
+  min-width: 44px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.choice-active {
+  border-color: #171717;
+  background: #171717;
+  color: #ffffff;
+}
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.primary-btn {
+  background: #171717;
+  color: #ffffff;
+}
+
+.primary-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.secondary-btn {
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  color: #171717;
+}
+
+.danger-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.icon-btn {
+  display: grid;
+  height: 40px;
+  width: 40px;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+}
+
+.input {
+  height: 46px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  padding: 0 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #171717;
+}
+
+.dark :is(header, .bg-stone-50, .bg-white) {
+  background-color: #111111 !important;
+  color: #f5f5f4;
+}
+
+.dark :is(.border-neutral-200, .border-neutral-300) {
+  border-color: #2f2f2f !important;
+}
+
+.dark :is(.text-neutral-950, .text-neutral-600, .text-neutral-500) {
+  color: #e7e5e4 !important;
+}
+
+.dark :is(.text-neutral-400) {
+  color: #a8a29e !important;
+}
+
+.dark :is(.bg-stone-200, .bg-neutral-100) {
+  background-color: #242424 !important;
+}
+
+.dark .chip,
+.dark .choice,
+.dark .secondary-btn,
+.dark .icon-btn,
+.dark .input {
+  border-color: #3f3f46;
+  background: #18181b;
+  color: #f5f5f4;
+}
+
+.dark .chip-active,
+.dark .choice-active,
+.dark .primary-btn {
+  background: #f5f5f4;
+  color: #0a0a0a;
+}
+
+.dark .badge {
+  background: #f5f5f4;
+  color: #0a0a0a;
+}
+
+.dark .brand-ticker {
+  background: #0f0f0f !important;
+}
+
+.dark .danger-btn {
+  background: #451a1a;
+  color: #fecaca;
+}

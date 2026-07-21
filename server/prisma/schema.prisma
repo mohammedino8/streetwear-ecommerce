@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  compareAtPrice Float?
+  brand       String   @default("")
+  category    String
+  sizes       String
+  colors      String
+  images      String
+  isNew       Boolean  @default(false)
+  isTrending  Boolean  @default(false)
+  stock       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id            Int      @id @default(autoincrement())
+  orderNumber   String   @unique
+  customerName  String
+  customerEmail String
+  customerPhone String
+  address       String
+  items         String
+  total         Float
+  status        String   @default("pending")
+  createdAt     DateTime @default(now())
+}
+
+model Admin {
+  id           Int    @id @default(autoincrement())
+  email        String @unique
+  passwordHash String
+}
