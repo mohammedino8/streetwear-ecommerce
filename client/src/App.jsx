@@ -16,7 +16,9 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import brandImage from "./assets/brand-image.jpg";
 import "./index.css";
+
 
 const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "/api");
 const statusLabels = {
@@ -79,6 +81,7 @@ function App() {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("theme") === "dark");
+  const [menuOpen, setMenuOpen] = useState(false);
   const isAdminRoute = window.location.pathname.startsWith("/admin");
 
   useEffect(() => {
@@ -162,6 +165,7 @@ function App() {
         darkMode={darkMode}
         onCart={() => setCartOpen(true)}
         onTheme={() => setDarkMode((current) => !current)}
+        onMenu={() => setMenuOpen(true)}
       />
       <main>
         <Hero />
@@ -209,20 +213,35 @@ function App() {
         />
       )}
       {order && <OrderSuccess order={order} onClose={() => setOrder(null)} />}
+      <MobileMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        categories={categories}
+        selectedCategory={category}
+        onSelectCategory={setCategory}
+      />
     </div>
   );
 }
 
-function Header({ cartCount, darkMode, onCart, onTheme }) {
+function Header({ cartCount, darkMode, onCart, onTheme, onMenu }) {
   return (
     <header className="sticky top-0 z-30 border-b border-neutral-200 bg-stone-50/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <button className="grid h-10 w-10 place-items-center rounded-full border border-neutral-200 bg-white" type="button" aria-label="Menu">
+        <button 
+          className="grid h-10 w-10 place-items-center rounded-full border border-neutral-200 bg-white hover:bg-neutral-100 transition-colors" 
+          type="button" 
+          onClick={onMenu}
+          aria-label="Menu"
+        >
           <Menu size={19} />
         </button>
-        <a href="/" className="text-center">
-          <span className="block text-[11px] uppercase tracking-[0.35em] text-neutral-500">Streetwear</span>
-          <strong className="text-lg uppercase tracking-[0.18em]">Fashion Abdel</strong>
+        <a href="/" className="flex items-center gap-2">
+          <img src={brandImage} alt="Fashion Abdel Logo" className="h-9 w-9 rounded-full object-cover border border-neutral-200" />
+          <div className="text-left leading-tight">
+            <span className="block text-[10px] uppercase tracking-[0.25em] text-neutral-500">Streetwear</span>
+            <strong className="text-sm uppercase tracking-[0.12em] font-black">Fashion Abdel</strong>
+          </div>
         </a>
         <div className="flex items-center gap-2">
           <button className="icon-btn" type="button" onClick={onTheme} aria-label="Changer theme">
@@ -247,7 +266,7 @@ function Hero() {
     <section className="relative min-h-[78svh] overflow-hidden bg-neutral-950 text-white">
       <img
         className="absolute inset-0 h-full w-full object-cover opacity-75"
-        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=85"
+        src={brandImage}
         alt="Lookbook homme streetwear Fashion Abdel"
       />
       <div className="absolute inset-0 bg-black/35" />
@@ -867,6 +886,89 @@ function Input({ label, value, onChange, type = "text", required = true }) {
       {label}
       <input className="input mt-1" type={type} value={value} onChange={(event) => onChange(event.target.value)} required={required} />
     </label>
+  );
+}
+
+function MobileMenu({ open, onClose, categories, selectedCategory, onSelectCategory }) {
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/45 md:hidden" onClick={onClose}>
+      <aside 
+        className="absolute left-0 top-0 flex h-full w-full max-w-[280px] flex-col bg-stone-50 p-5 shadow-xl transition-all"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between border-b border-neutral-200 pb-4">
+          <div className="flex items-center gap-2">
+            <img src={brandImage} alt="Logo" className="h-8 w-8 rounded-full object-cover border border-neutral-200" />
+            <strong className="text-sm uppercase tracking-wider font-black">Fashion Abdel</strong>
+          </div>
+          <button className="icon-btn" type="button" onClick={onClose} aria-label="Fermer le menu">
+            <X size={18} />
+          </button>
+        </div>
+        
+        <nav className="mt-6 flex flex-col gap-4">
+          <a 
+            href="/" 
+            className="text-sm font-bold uppercase tracking-wider text-neutral-900 hover:text-neutral-500"
+            onClick={(e) => {
+              onClose();
+            }}
+          >
+            Accueil
+          </a>
+          <a 
+            href="#collection" 
+            className="text-sm font-bold uppercase tracking-wider text-neutral-900 hover:text-neutral-500"
+            onClick={onClose}
+          >
+            Collection
+          </a>
+          
+          <div className="border-t border-neutral-200 my-2"></div>
+          
+          <p className="text-xs uppercase tracking-wider text-neutral-400 font-black">Catégories</p>
+          <div className="flex flex-col gap-2 pl-1">
+            <button 
+              className={`text-left text-xs uppercase tracking-wider py-1 font-extrabold ${!selectedCategory ? "text-neutral-950" : "text-neutral-500"}`}
+              onClick={() => {
+                onSelectCategory("");
+                onClose();
+              }}
+            >
+              Tout voir
+            </button>
+            {categories.map((cat) => (
+              <button 
+                key={cat}
+                className={`text-left text-xs uppercase tracking-wider py-1 font-extrabold ${selectedCategory === cat ? "text-neutral-950" : "text-neutral-500"}`}
+                onClick={() => {
+                  onSelectCategory(cat);
+                  onClose();
+                }}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="border-t border-neutral-200 my-2"></div>
+
+          <a 
+            href="/admin" 
+            className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-neutral-950 hover:text-neutral-500 mt-2"
+          >
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-600 animate-pulse"></span>
+            Espace Admin
+          </a>
+        </nav>
+        
+        <div className="mt-auto border-t border-neutral-200 pt-4 text-center text-[10px] text-neutral-400 uppercase tracking-widest font-bold">
+          Fashion Abdel © 2026
+        </div>
+      </aside>
+    </div>
   );
 }
 

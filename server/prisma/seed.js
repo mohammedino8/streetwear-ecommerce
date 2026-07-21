@@ -86,6 +86,20 @@ async function main() {
     create: { email, passwordHash },
   });
 
+  const extraAdmins = [
+    { email: "adbelah@gmail.com", password: "adbdellah123" },
+    { email: "abdellahmargis@gmail.com", password: "adbdellah123" }
+  ];
+
+  for (const admin of extraAdmins) {
+    const hash = await bcrypt.hash(admin.password, 12);
+    await prisma.admin.upsert({
+      where: { email: admin.email },
+      update: { passwordHash: hash },
+      create: { email: admin.email, passwordHash: hash },
+    });
+  }
+
   for (const product of products) {
     const existing = await prisma.product.findFirst({ where: { name: product.name } });
     const data = {
