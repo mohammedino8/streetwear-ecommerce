@@ -2,19 +2,15 @@ services:
   - type: web
     name: fashion-abdel-store
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm run render:build
     startCommand: cd server && npm run deploy:start
     healthCheckPath: /api/health
-    disk:
-      name: fashion-abdel-data
-      mountPath: /opt/render/project/src/server/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        value: file:/opt/render/project/src/server/data/prod.db
+        sync: false
       - key: FRONTEND_URL
         value: ""
       - key: VITE_API_URL
